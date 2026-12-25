@@ -1,0 +1,11 @@
+{
+  "name": "uae-einvoice-check",
+  "owner": { "name": "Omkar Parab" },
+  "plugins": [
+    {
+      "name": "uae-einvoice-check",
+      "source": "./",
+      "description": "Check UAE e-invoices (PINT AE) against the published rules and explain each fix"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "name": "uae-einvoice-check",
+  "description": "Check UAE e-invoices (PINT AE) against the published rules and explain each fix",
+  "version": "0.1.0",
+  "author": { "name": "Omkar Parab" },
+  "repository": "https://github.com/Omkar0612/uae-einvoice-check",
+  "license": "MIT"
+}

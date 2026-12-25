@@ -1,0 +1,24 @@
+name: UAE e-invoice check
+description: Check PINT AE invoices against the published Peppol UAE rules
+inputs:
+  paths:
+    description: Files or folders to check, separated by spaces
+    required: true
+  spec:
+    description: PINT AE version, 1.0.4 or 1.0.5
+    default: "1.0.4"
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: "3.13"
+    - shell: bash
+      env:
+        PATHS: ${{ inputs.paths }}
+        SPEC: ${{ inputs.spec }}
+        SOURCE: ${{ github.action_path }}
+      run: |
+        pip install -q "$SOURCE"
+        # Unquoted on purpose: PATHS is a space-separated list.
+        uae-einvoice-check --spec "$SPEC" -- $PATHS
