@@ -7,6 +7,7 @@ import json
 import os
 import re
 import sys
+import time
 import urllib.request
 import xml.parsers.expat
 from dataclasses import asdict, dataclass
@@ -71,11 +72,15 @@ def _rule_file(spec: str, kind: str, name: str) -> Path:
     except OSError:
         data = None
     if data is None or hashlib.sha256(data).hexdigest() != SHA256[key]:
-        try:
-            with urllib.request.urlopen(f"{BASE}/{key}", timeout=60) as response:
-                data = response.read()
-        except OSError as e:
-            raise CheckError(f"could not download the UAE rules ({e})") from e
+        for attempt in range(1, 5):
+            try:
+                with urllib.request.urlopen(f"{BASE}/{key}", timeout=60) as response:
+                    data = response.read()
+                break
+            except OSError as e:
+                if attempt == 4:
+                    raise CheckError(f"could not download the UAE rules ({e})") from e
+                time.sleep(2**attempt)  # GitHub's file server answers 503 when it is busy
         if hashlib.sha256(data).hexdigest() != SHA256[key]:
             raise CheckError(f"downloaded rule file {key} does not match its expected hash")
         tmp = path.with_suffix(f".{os.getpid()}.tmp")

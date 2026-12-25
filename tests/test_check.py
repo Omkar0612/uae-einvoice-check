@@ -87,3 +87,23 @@ def test_unwritable_cache_is_reported(monkeypatch, tmp_path):
     _stylesheet.cache_clear()
     with pytest.raises(CheckError, match="could not save"):
         check(EXAMPLES / "valid.xml")
+
+
+def test_download_is_retried_when_the_server_is_busy(monkeypatch, tmp_path):
+    import io
+
+    import uae_einvoice_check as u
+
+    good = u._rule_file("1.0.4", "billing", u.UAE).read_bytes()
+    answers = [OSError("503"), OSError("503"), io.BytesIO(good)]
+
+    def urlopen(*_args, **_kwargs):
+        answer = answers.pop(0)
+        if isinstance(answer, OSError):
+            raise answer
+        return answer
+
+    monkeypatch.setenv("UAE_EINVOICE_CACHE", str(tmp_path))
+    monkeypatch.setattr(u.urllib.request, "urlopen", urlopen)
+    monkeypatch.setattr(u.time, "sleep", lambda _seconds: None)
+    assert u._rule_file("1.0.4", "billing", u.UAE).read_bytes() == good
