@@ -1,0 +1,22 @@
+name: Wrong or missing result
+description: An invoice is judged wrongly, or a rule is missed
+labels: [bug]
+body:
+  - type: textarea
+    id: output
+    attributes:
+      label: What it printed
+      description: Remove names, tax numbers and prices from anything you paste.
+      render: text
+    validations: { required: true }
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected, and how you know
+    validations: { required: true }
+  - type: input
+    id: setup
+    attributes:
+      label: Your setup
+      placeholder: Windows 11, Python 3.13, PINT AE 1.0.4
+    validations: { required: true }

@@ -83,7 +83,7 @@ The rules belong to OpenPeppol and are not included in this repo. They are downl
 
 ## Contributing
 
-An invoice that gives the wrong result is the most useful thing you can send. Remove real names and TRNs first.
+An invoice that gives the wrong result is the most useful thing you can send. Remove real names and TRNs first. People and AI agents are both welcome: see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ```bash
 pip install -e . pytest && pytest
